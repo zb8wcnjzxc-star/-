@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行政运营周报 - 4月趋势分析看板</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .card-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .card-label {
+            color: rgba(255,255,255,0.8);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .card-value {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .card-unit {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+        .card-sub {
+            color: rgba(255,255,255,0.6);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+        .trend-up { color: #ff6b6b; }
+        .trend-down { color: #52c41a; }
+        .charts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .chart-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .chart-full {
+            grid-column: 1 / -1;
+        }
+        .chart-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .chart {
+            width: 100%;
+            height: 300px;
+        }
+        .chart-tall {
+            height: 350px;
+        }
+        .alert-box {
+            background: #fff2f0;
+            border-left: 4px solid #ff4d4f;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .alert-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .alert-content {
+            color: #666;
+            font-size: 14px;
+        }
+        @media (max-width: 900px) {
+            .cards { grid-template-columns: repeat(2, 1fr); }
+            .chart-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>📊 行政运营周报 - 4月趋势分析</h1>
+        <p class="subtitle">数据周期：4月第1周 → 4月第3周 | 重点关注波动指标</p>
+
+        <!-- 核心指标卡 -->
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">🚪</div>
+                <div class="card-label">园区工作日均人流</div>
+                <div class="card-value">6,107<span class="card-unit">人</span></div>
+                <div class="card-sub">第3周 | 环比 -0.4%</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <div class="card-label">会议场次</div>
+                <div class="card-value">41<span class="card-unit">场</span></div>
+                <div class="card-sub trend-up">↑ +41.4% 异常上升</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <div class="card-label">IT运维业务量</div>
+                <div class="card-value">1,059<span class="card-unit">单</span></div>
+                <div class="card-sub trend-up">↑ +41.4% 需关注</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔧</div>
+                <div class="card-label">大楼报修量</div>
+                <div class="card-value">868<span class="card-unit">单</span></div>
+                <div class="card-sub trend-up">↑ +44.4%</div>
+            </div>
+        </div>
+
+        <!-- 预警提示 -->
+        <div class="alert-box">
+            <div class="alert-title">⚠️ 关键波动预警</div>
+            <div class="alert-content">
+                • 会议场次增加41%但参会人次下降57%（场均参与从63人降至19人）<br>
+                • IT运维业务量暴涨41%，好未来职场从263单增至426单<br>
+                • 万达报修量激增205%，巡检量大幅增加
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <!-- 第一行：园区门禁流量 -->
+            <div class="chart-row">
+                <div class="chart-box chart-full">
+                    <div class="chart-title">🚪 园区门禁流量趋势</div>
+                    <div id="chart1" class="chart"></div>
+                </div>
+            </div>
+            
+            <!-- 第二行：会议数据 + 访客数据 -->
+            <div class="chart-row">
+                <div class="chart-box">
+                    <div class="chart-title">📅 会议场次与参会人次</div>
+                    <div id="chart2" class="chart"></div>
+                </div>
+                <div class="chart-box">
+                    <div class="chart-title">🚶 访客流量对比</div>
+                    <div id="chart3" class="chart"></div>
+                </div>
+            </div>
+            
+            <!-- 第三行：IT运维 + 报修量 -->
+            <div class="chart-row">
+                <div class="chart-box">
+                    <div class="chart-title">💻 IT运维业务量</div>
+                    <div id="chart4" class="chart"></div>
+                </div>
+                <div class="chart-box">
+                    <div class="chart-title">🔧 报修量对比（大楼 vs 万达）</div>
+                    <div id="chart5" class="chart"></div>
+                </div>
+            </div>
+            
+            <!-- 第四行：用户反馈 + 餐厅/健身房 -->
+            <div class="chart-row">
+                <div class="chart-box">
+                    <div class="chart-title">📞 用户反馈量（大楼）</div>
+                    <div id="chart6" class="chart"></div>
+                </div>
+                <div class="chart-box">
+                    <div class="chart-title">🍽️ 餐厅与健身房数据</div>
+                    <div id="chart7" class="chart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 数据定义 - 4月三周
+        const weekLabels = ['4月第1周', '4月第2周', '4月第3周'];
+        
+        // 园区门禁数据
+        const accessData = {
+            '园区工作日': [6144, 6080, 6107],
+            '丹棱工作日': [145, 142, 134]
+        };
+        
+        // 会议数据
+        const meetingData = {
+            '会议场次': [33, 29, 41],
+            '参会人次': [1353, 1829, 788],
+            '内部会议': [28, 11, 35],
+            '外部会议': [4, 15, 4]
+        };
+        
+        // 访客数据
+        const visitorData = {
+            '好未来大楼': [103, 101, 105],
+            '昌平万达': [14, 10, 17]
+        };
+        
+        // IT运维数据
+        const itData = {
+            '好未来职场': [451, 263, 426],
+            '万达职场': [112, 95, 127],
+            '合计': [1039, 749, 1059]
+        };
+        
+        // 报修数据
+        const repairData = {
+            '大楼总报修': [824, 601, 868],
+            '万达总报修': [327, 122, 372],
+            '大楼员工报修': [37, 30, 31],
+            '万达员工报修': [22, 15, 15]
+        };
+        
+        // 用户反馈数据
+        const feedbackData = {
+            '咨询人次': [85, 64, 86],
+            '客服': [32, 25, 21],
+            '工程': [13, 9, 20],
+            '安全': [15, 8, 14]
+        };
+        
+        // 餐厅健身房数据
+        const facilityData = {
+            '晚餐人次': [2911, 2763, 2792],
+            '健身房日均': [240, 248, 253]
+        };
+
+        // 图表1：园区门禁流量
+        const chart1 = echarts.init(document.getElementById('chart1'));
+        chart1.setOption({
+            tooltip: { trigger: 'axis' },
+            legend: { data: ['园区工作日', '丹棱工作日'], top: 0 },
+            grid: { left: '3%', right: '4%', bottom: '3%', top: '12%', containLabel: true },
+            xAxis: { type: 'category', data: weekLabels, axisLabel: { interval: 0 } },
+            yAxis: [{ type: 'value', name: '园区人流', position: 'left' }, { type: 'value', name: '丹棱人流', position: 'right' }],
+            series: [
+                { name: '园区工作日', type: 'line', data: accessData['园区工作日'], smooth: true, symbol: 'circle', symbolSize: 8, lineStyle: { width: 3, color: '#667eea' }, itemStyle: { color: '#667eea' }, yAxisIndex: 0 },
+                { name: '丹棱工作日', type: 'line', data: accessData['丹棱工作日'], smooth: true, symbol: 'circle', symbolSize: 8, lineStyle: { width: 3, color: '#11998e' }, itemStyle: { color: '#11998e' }, yAxisIndex: 1 }
+            ]
+        });
+
+        // 图表2：会议数据
+        const chart2 = echarts.init(document.getElementById('chart2'));
+        chart2.setOption({
+            tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+            legend: { data: ['会议场次', '参会人次'], top: 0 },
+            grid: { left: '3%', right: '4%', bottom: '3%', top: '12%', containLabel: true },
+            xAxis: { type: 'category', data: weekLabels, axisLabel: { interval: 0 } },
+            yAxis: [{ type: 'value', name: '场次', position: 'left' }, { type: 'value', name: '人次', position: 'right' }],
+            series: [
+                { name: '会议场次', type: 'bar', data: meetingData['会议场次'], itemStyle: { color: '#667eea' }, label: { show: true, position: 'top' } },
+                { name: '参会人次', type: 'line', data: meetingData['参会人次'], smooth: true, itemStyle: { color: '#ff4d4f' }, lineStyle: { width: 3 }, yAxisIndex: 1, label: { show: true } }
+            ]
+        });
+
+        // 图表3：访客数据
+        const chart3 = echarts.init(document.getElementById('chart3'));
+        chart3.setOption({
+            tooltip: { trigger: 'axis' },
+            legend: { data: ['好未来大楼', '昌平万达'], top: 0 },
+            grid: { left: '3%', right: '4%', bottom: '3%', top: '12%', containLabel: true },
+            xAxis: { type: 'category', data: weekLabels, axisLabel: { interval: 0 } },
+            yAxis: { type: 'value', name: '访客数' },
+            series: [
+                { name: '好未来大楼', type: 'bar', data: visitorData['好未来大楼'], itemStyle: { color: '#667eea' }, label: { show: true, position: 'top' } },
+                { name: '昌平万达', type: 'bar', data: visitorData['昌平万达'], itemStyle: { color: '#11998e' }, label: { show: true, position: 'top' } }
+            ]
+        });
+
+        // 图表4：IT运维
+        const chart4 = echarts.init(document.getElementById('chart4'));
+        chart4.setOption({
+            tooltip: { trigger: 'axis' },
+            legend: { data: ['好未来职场', '万达职场', '合计'], top: 0 },
+            grid: { left: '3%', right: '4%', bottom: '3%', top: '15%', containLabel: true },
+            xAxis: { type: 'category', data: weekLabels, axisLabel: { interval: 0 } },
+            yAxis: { type: 'value', name: '业务量' },
+            series: [
+                { name: '好未来职场', type: 'bar', stack: 'total', data: itData['好未来职场'], itemStyle: { color: '#667eea' } },
+                { name: '万达职场', type: 'bar', stack: 'total', data: itData['万达职场'], itemStyle: { color: '#11998e' } },
+                { name: '合计', type: 'line', data: itData['合计'], smooth: true, itemStyle: { color: '#ff4d4f' }, lineStyle: { width: 3 }, label: { show: true, formatter: '{c}' } }
+            ]
+        });
+
+        // 图表5：报修量
+        const chart5 = echarts.init(document.getElementById('chart5'));
+        chart5.setOption({
+            tooltip: { trigger: 'axis' },
+            legend: { data: ['大楼总报修', '万达总报修'], top: 0 },
+            grid: { left: '3%', right: '4%', bottom: '3%', top: '12%', containLabel: true },
+            xAxis: { type: 'category', data: weekLabels, axisLabel: { interval: 0 } },
+            yAxis: { type: 'value', name: '报修量' },
+            series: [
+                { name: '大楼总报修', type: 'bar', data: repairData['大楼总报修'], itemStyle: { color: '#667eea' }, label: { show: true, position: 'top' } },
+                { name: '万达总报修', type: 'bar', data: repairData['万达总报修'], itemStyle: { color: '#fc4a1a' }, label: { show: true, position: 'top' } }
+            ]
+        });
+
+        // 图表6：用户反馈
+        const chart6 = echarts.init(document.getElementById('chart6'));
+        chart6.setOption({
+            tooltip: { trigger: 'axis' },
+            legend: { data: ['咨询人次', '客服', '工程', '安全'], top: 0 },
+            grid: { left: '3%', right: '4%', bottom: '3%', top: '15%', containLabel: true },
+            xAxis: { type: 'category', data: weekLabels, axisLabel: { interval: 0 } },
+            yAxis: { type: 'value', name: '反馈量' },
+            series: [
+                { name: '咨询人次', type: 'line', data: feedbackData['咨询人次'], smooth: true, itemStyle: { color: '#ff4d4f' }, lineStyle: { width: 3 }, label: { show: true } },
+                { name: '客服', type: 'bar', data: feedbackData['客服'], itemStyle: { color: '#667eea' } },
+                { name: '工程', type: 'bar', data: feedbackData['工程'], itemStyle: { color: '#fac858' } },
+                { name: '安全', type: 'bar', data: feedbackData['安全'], itemStyle: { color: '#91cc75' } }
+            ]
+        });
+
+        // 图表7：餐厅健身房
+        const chart7 = echarts.init(document.getElementById('chart7'));
+        chart7.setOption({
+            tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+            legend: { data: ['晚餐人次', '健身房日均'], top: 0 },
+            grid: { left: '3%', right: '4%', bottom: '3%', top: '12%', containLabel: true },
+            xAxis: { type: 'category', data: weekLabels, axisLabel: { interval: 0 } },
+            yAxis: [{ type: 'value', name: '晚餐人次', position: 'left' }, { type: 'value', name: '健身房人数', position: 'right' }],
+            series: [
+                { name: '晚餐人次', type: 'bar', data: facilityData['晚餐人次'], itemStyle: { color: '#667eea' }, label: { show: true, position: 'top' } },
+                { name: '健身房日均', type: 'line', data: facilityData['健身房日均'], smooth: true, itemStyle: { color: '#11998e' }, lineStyle: { width: 3 }, yAxisIndex: 1, label: { show: true } }
+            ]
+        });
+
+        // 响应式
+        window.addEventListener('resize', () => {
+            chart1.resize();
+            chart2.resize();
+            chart3.resize();
+            chart4.resize();
+            chart5.resize();
+            chart6.resize();
+            chart7.resize();
+        });
+    </script>
+</body>
+</html>
